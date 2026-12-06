@@ -1,6 +1,8 @@
 import {
   siAnthropic,
+  siAstro,
   siClaude,
+  siCloudflare,
   siCursor,
   siDocker,
   siExpress,
@@ -18,6 +20,7 @@ import {
   siNodedotjs,
   siPydantic,
   siPython,
+  siReact,
   siSqlalchemy,
   siSupabase,
   siTerraform,
@@ -26,7 +29,9 @@ import {
 /** Brand logos from Simple Icons (filled, 24×24). */
 const brand = {
   anthropic: siAnthropic.path,
+  astro: siAstro.path,
   claude: siClaude.path,
+  cloudflare: siCloudflare.path,
   cursor: siCursor.path,
   docker: siDocker.path,
   express: siExpress.path,
@@ -44,6 +49,7 @@ const brand = {
   nodejs: siNodedotjs.path,
   pydantic: siPydantic.path,
   python: siPython.path,
+  react: siReact.path,
   sqlalchemy: siSqlalchemy.path,
   supabase: siSupabase.path,
   terraform: siTerraform.path,
@@ -108,6 +114,9 @@ const chipIcons: Record<string, IconKey> = {
   'GitHub Actions': 'githubactions',
   'AWS Lambda': 'bolt',
   Terraform: 'terraform',
+  'Cloudflare Workers': 'cloudflare',
+  Astro: 'astro',
+  React: 'react',
 };
 
 export function chipIcon(label: string, size = 14): string | null {
