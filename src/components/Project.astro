@@ -7,7 +7,7 @@ interface Props {
 }
 const { c } = Astro.props;
 const p = c.project;
-const check = iconSvg('check', 14);
+const check = iconSvg('check', 12);
 ---
 
 <section id={c.ids.project} class="section" aria-labelledby={`${c.ids.project}-title`}>
@@ -33,25 +33,25 @@ const check = iconSvg('check', 14);
           }
         </dl>
 
-        <div class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <h3 class="t-mono text-muted">{p.archTitle}</h3>
-          <p class="legend t-mono text-muted" aria-hidden="true">
-            <span class="legend-item"><span class="legend-key is-live"></span>{p.archLegend.live}</span>
-            <span class="legend-item"><span class="legend-key is-next"></span>{p.archLegend.next}</span>
-          </p>
-        </div>
-        <ol class="arch mt-4">
+        <h3 class="t-mono mt-10 text-muted">{p.archTitle}</h3>
+        <div class="mt-4 grid gap-6">
           {
-            p.arch.map((step, i) => (
-              <li class:list={['arch-step', step.live ? 'is-live' : 'is-next']}>
-                <span class="t-mono step-num">{String(i + 1).padStart(2, '0')}</span>
-                <span class="step-name font-medium">{step.name}</span>
-                <span class="t-mono text-muted">{step.detail}</span>
-                <span class="sr-only">· {step.live ? p.archLegend.live : p.archLegend.next}</span>
-              </li>
+            p.arch.map((row) => (
+              <div>
+                <h4 class="t-mono text-muted">{row.title}</h4>
+                <ol class="arch mt-3" style={`--cols:${row.steps.length}`}>
+                  {row.steps.map((step, i) => (
+                    <li class:list={['arch-step', { 'is-live': step.live }]}>
+                      <span class="t-mono step-num">{String(i + 1).padStart(2, '0')}</span>
+                      <span class="step-name font-medium">{step.name}</span>
+                      <span class="t-mono text-muted">{step.detail}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))
           }
-        </ol>
+        </div>
       </div>
 
       <div class="border-t border-line p-5 md:p-10">
@@ -59,15 +59,30 @@ const check = iconSvg('check', 14);
         <ol class="roadmap mt-4">
           {
             p.specs.map((s) => (
-              <li class:list={['spec', `is-${s.status}`]} aria-current={s.status === 'next' ? 'step' : undefined}>
+              <li class:list={['spec', `is-${s.status}`]} title={s.title}>
                 <span class="spec-bar" aria-hidden="true" />
                 <span class="spec-head t-mono">
                   {s.status === 'done' && <span class="spec-check" set:html={check} />}
                   {s.n}
                 </span>
-                <span class="spec-title">{s.title}</span>
+                <span class="sr-only">
+                  · {s.title} · {p.specStatus[s.status]}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <h3 class="t-mono mt-8 text-muted">{p.nextTitle}</h3>
+        <ol class="next mt-4">
+          {
+            p.nextUp.map((s) => (
+              <li class:list={['step', `is-${s.status}`]} aria-current={s.status === 'next' ? 'step' : undefined}>
+                <span class="step-bar" aria-hidden="true" />
+                <span class="step-head t-mono">{s.n ?? <span aria-hidden="true">—</span>}</span>
+                <span class="step-title">{s.title}</span>
                 {s.status === 'next' ? (
-                  <span class="spec-tag t-mono">{p.specStatus.next}</span>
+                  <span class="step-tag t-mono">{p.specStatus.next}</span>
                 ) : (
                   <span class="sr-only">· {p.specStatus[s.status]}</span>
                 )}
@@ -75,7 +90,6 @@ const check = iconSvg('check', 14);
             ))
           }
         </ol>
-        <p class="measure mt-6 text-muted">{p.roadmapNote}</p>
 
         <ul class="mt-8 flex flex-wrap gap-2" aria-label="Stack">
           {
@@ -89,21 +103,15 @@ const check = iconSvg('check', 14);
         </ul>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          {
-            p.repoHref ? (
-              <a href={p.repoHref} class="btn btn-primary" target="_blank" rel="noopener">
-                {p.repoLabel} ↗
-              </a>
-            ) : (
-              <span class="btn" aria-disabled="true">
-                {p.repoSoon}
-              </span>
-            )
-          }
+          <a href={p.demoHref} class="btn btn-primary" target="_blank" rel="noopener">
+            {p.demoLabel} ↗
+          </a>
+          <a href={p.repoHref} class="btn" target="_blank" rel="noopener">
+            {p.repoLabel} ↗
+          </a>
           <a href={p.specsHref} class="btn" target="_blank" rel="noopener">
             {p.specsLabel} ↗
           </a>
-          <span class="btn" aria-disabled="true">{p.demoSoon}</span>
         </div>
       </div>
     </article>
@@ -141,30 +149,7 @@ const check = iconSvg('check', 14);
     }
   }
 
-  /* Legend: in production (solid accent) · next (dashed) */
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .legend-key {
-    width: 16px;
-    height: 8px;
-    border-radius: 3px;
-  }
-  .legend-key.is-live {
-    border: 1px solid var(--accent);
-  }
-  .legend-key.is-next {
-    border: 1px dashed var(--muted);
-  }
-
-  /* Architecture: vertical on mobile, 5 + 3 steps on desktop */
+  /* Architecture: vertical on mobile; one row per flow on desktop (5 + 4 steps) */
   .arch {
     display: grid;
     gap: 8px;
@@ -185,13 +170,6 @@ const check = iconSvg('check', 14);
   .arch-step.is-live .step-num {
     color: var(--accent);
   }
-  .arch-step.is-next {
-    border: 1px dashed color-mix(in srgb, var(--muted) 60%, var(--line));
-  }
-  .arch-step.is-next .step-num,
-  .arch-step.is-next .step-name {
-    color: var(--muted);
-  }
   .arch-step:not(:last-child)::after {
     content: '';
     position: absolute;
@@ -206,7 +184,7 @@ const check = iconSvg('check', 14);
   }
   @media (min-width: 900px) {
     .arch {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
       gap: 16px;
     }
     .arch-step {
@@ -220,18 +198,50 @@ const check = iconSvg('check', 14);
       width: 16px;
       height: 1px;
     }
-    /* End of the first row: no connector into empty space */
-    .arch-step:nth-child(5)::after {
-      display: none;
+  }
+
+  /* Specs to the demo: one compact line of 12 (6 × 2 on small screens) */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px 4px;
+  }
+  .spec {
+    position: relative;
+    padding-top: 12px;
+  }
+  .spec-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  .spec-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--muted);
+  }
+  .spec-check {
+    display: inline-grid;
+    color: var(--accent);
+  }
+  @media (min-width: 640px) {
+    .roadmap {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 8px;
     }
   }
 
-  /* Roadmap: list on mobile, 6 × 2 grid on desktop */
-  .roadmap {
+  /* What's next: list on mobile, one row on desktop */
+  .next {
     display: grid;
     gap: 16px;
   }
-  .spec {
+  .step {
     position: relative;
     display: grid;
     grid-template-columns: 3.5rem 1fr;
@@ -243,7 +253,7 @@ const check = iconSvg('check', 14);
     column-gap: 8px;
     padding-left: 16px;
   }
-  .spec-bar {
+  .step-bar {
     position: absolute;
     left: 0;
     top: 4px;
@@ -252,47 +262,37 @@ const check = iconSvg('check', 14);
     border-radius: 3px;
     background: var(--line);
   }
-  .spec-head {
+  .step-head {
     grid-area: head;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
     color: var(--muted);
   }
-  .spec-check {
-    display: inline-grid;
-    color: var(--accent);
-  }
-  .spec-title {
+  .step-title {
     grid-area: title;
     line-height: 1.35;
   }
-  .spec-tag {
+  .step-tag {
     grid-area: tag;
     margin-top: 4px;
   }
-  .spec.is-done .spec-bar {
-    background: var(--accent);
-  }
-  .spec.is-next .spec-bar {
+  .step.is-next .step-bar {
     background: var(--signal);
   }
-  .spec.is-next .spec-head,
-  .spec.is-next .spec-title,
-  .spec.is-next .spec-tag {
+  .step.is-next .step-head,
+  .step.is-next .step-title,
+  .step.is-next .step-tag {
     color: var(--signal);
     font-weight: 600;
   }
-  .spec.is-planned .spec-title {
+  .step.is-planned .step-title {
     color: var(--muted);
   }
   @media (min-width: 900px) {
-    .roadmap {
+    .next {
       grid-template-columns: repeat(6, minmax(0, 1fr));
       column-gap: 8px;
       row-gap: 24px;
     }
-    .spec {
+    .step {
       grid-template-columns: auto 1fr;
       grid-template-areas:
         'head tag'
@@ -302,14 +302,14 @@ const check = iconSvg('check', 14);
       padding-left: 0;
       padding-top: 16px;
     }
-    .spec-bar {
+    .step-bar {
       right: 0;
       bottom: auto;
       width: auto;
       height: 4px;
       top: 0;
     }
-    .spec-tag {
+    .step-tag {
       margin-top: 0;
     }
   }

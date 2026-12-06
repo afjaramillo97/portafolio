@@ -24,6 +24,7 @@ const { c } = Astro.props;
 
       <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--i:5">
         <a href={`#${c.ids.project}`} class="btn btn-primary">{c.hero.ctaProject}</a>
+        <a href={c.project.demoHref} class="link demo-link" target="_blank" rel="noopener">{c.project.demoLabel} ↗</a>
         <a href={c.hero.cvHref} class="btn" download>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"></path>
@@ -112,6 +113,13 @@ const { c } = Astro.props;
     border-radius: 999px;
     background: var(--accent);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .demo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-right: 8px;
+    font-weight: 500;
   }
   .icon-btn {
     display: inline-grid;

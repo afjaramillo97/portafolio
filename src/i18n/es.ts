@@ -1,5 +1,5 @@
 import type { Content } from './types';
-import { specs, specsDone, specsTotal } from './sobreplano';
+import { nextUp, specs } from './sobreplano';
 
 const es: Content = {
   locale: 'es',
@@ -9,7 +9,7 @@ const es: Content = {
   meta: {
     title: 'Andrés Jaramillo · AI Engineer',
     description:
-      'AI Engineer y Backend Engineer en Medellín. Construyo agentes LLM con herramientas, RAG y evaluaciones automáticas sobre backends multi-tenant en AWS.',
+      'AI Engineer y Backend Engineer en Medellín. Construyo agentes LLM con herramientas, RAG y evaluaciones automáticas sobre backends multi-tenant en AWS. Creador de Sobreplano.',
     ogImage: '/og-es.png',
     ogAlt: 'Andrés Jaramillo, AI Engineer · Backend con Node.js y Python',
   },
@@ -32,7 +32,7 @@ const es: Content = {
     name: 'Andrés Jaramillo',
     role: 'AI Engineer · Backend con Node.js y Python',
     lead: 'Construyo agentes LLM que se pueden medir: con herramientas, RAG y evaluaciones automáticas, sobre backends multi-tenant en AWS.',
-    location: 'Medellín, Colombia · Abierto a remoto',
+    location: 'Medellín, Colombia',
     ctaProject: 'Ver proyecto',
     ctaCv: 'Descargar CV',
     cvHref: '/cv/CV_Andres_Jaramillo_ES.pdf',
@@ -48,38 +48,59 @@ const es: Content = {
     kicker: 'Proyecto destacado',
     title: 'Sobreplano',
     subtitle: 'Buscador de vivienda nueva sobre planos en el Valle de Aburrá, con histórico diario de precios y un asesor IA.',
-    status: `En producción · ${specsDone} de ${specsTotal} specs para la demo`,
-    text: 'Hoy corre en producción: cada mañana un scraper en AWS visita los sitios de Londoño Gómez y Constructora Capital, un LLM extrae tipologías y precios a modelos validados y cada precio queda en un histórico de solo inserción en Supabase. Ya están implementados la API de lectura, el asesor con LangGraph, sus evals y los guardrails; lo siguiente son el frontend y el despliegue de la demo.',
+    status: 'En producción · demo pública',
+    text: 'Sobreplano está publicado en viviendasobreplano.com. Cada mañana dos scrapers en AWS leen los sitios de Londoño Gómez y Constructora Capital, un LLM extrae tipologías y precios a modelos validados y cada precio queda en un histórico de solo inserción. La web muestra cuánto ha subido cada proyecto, compara opciones, simula el crédito y tiene un asesor con LangGraph que responde con los datos del sitio, con cifras verificadas por guardrails.',
     facts: [
-      { value: '2 constructoras', label: 'en producción' },
-      { value: '6:00 a. m.', label: 'una corrida diaria' },
-      { value: '< 1 USD/mes', label: 'costo en AWS' },
-      { value: '190+', label: 'pruebas unitarias en CI' },
+      { value: '54 proyectos', label: 'de 2 constructoras' },
+      { value: 'Diario', label: 'scraping y precios' },
+      { value: '1.350+', label: 'pruebas en CI' },
+      { value: '~0,0006 USD', label: 'por respuesta del asesor' },
     ],
     archTitle: 'Arquitectura',
     arch: [
-      { name: 'EventBridge Scheduler', detail: '6:00 a. m. Bogotá', live: true },
-      { name: 'Lambda arm64', detail: 'httpx · robots.txt', live: true },
-      { name: 'S3', detail: 'HTML crudo', live: true },
-      { name: 'Extracción con LLM', detail: 'GPT-6 Luna → Pydantic', live: true },
-      { name: 'Supabase', detail: 'Postgres · histórico de solo inserción', live: true },
-      { name: 'API', detail: 'FastAPI', live: false },
-      { name: 'Asesor', detail: 'LangGraph + tools', live: false },
-      { name: 'Frontend', detail: 'React', live: false },
+      {
+        title: 'Datos · cada mañana',
+        steps: [
+          { name: 'EventBridge Scheduler', detail: '6:00 y 6:15 a. m. Bogotá', live: true },
+          { name: 'Lambda scraper', detail: 'httpx · robots.txt', live: true },
+          { name: 'S3', detail: 'HTML crudo', live: true },
+          { name: 'Extracción con LLM', detail: 'GPT-6 Luna → Pydantic', live: true },
+          { name: 'Supabase', detail: 'Postgres · histórico de solo inserción', live: true },
+        ],
+      },
+      {
+        title: 'Producto · cada visita',
+        steps: [
+          { name: 'Web', detail: 'Astro 7 + islas de React', live: true },
+          { name: 'Cloudflare Worker', detail: 'Turnstile · límite por IP', live: true },
+          { name: 'API', detail: 'FastAPI en Lambda · streaming', live: true },
+          { name: 'Asesor', detail: 'LangGraph · 7 tools · guardrails', live: true },
+        ],
+      },
     ],
-    archLegend: { live: 'En producción', next: 'Próximo' },
-    roadmapTitle: 'Roadmap · 12 specs hasta la demo',
+    roadmapTitle: '12 specs · demo publicada en unas 6 semanas',
     specStatus: { done: 'terminado', next: 'siguiente', planned: 'pendiente' },
     specs: specs.map((s) => ({ n: s.n, status: s.status, title: s.title.es })),
-    roadmapNote:
-      'Meta: demo a mediados de noviembre y proyecto completo a finales de noviembre de 2026. Después: más constructoras, búsqueda híbrida con RAG y servidor MCP.',
-    chips: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'Supabase', 'AWS Lambda', 'Terraform', 'GitHub Actions', 'LangGraph'],
+    nextTitle: 'Lo que sigue',
+    nextUp: nextUp.map((s) => ({ n: s.n, status: s.status, title: s.title.es })),
+    chips: [
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'Supabase',
+      'AWS Lambda',
+      'Terraform',
+      'Cloudflare Workers',
+      'Astro',
+      'React',
+      'GitHub Actions',
+    ],
+    demoLabel: 'Ver la demo',
+    demoHref: 'https://viviendasobreplano.com',
     repoLabel: 'Ver repositorio',
     repoHref: 'https://github.com/afjaramillo97/sobreplano',
-    repoSoon: 'Repositorio · próximamente',
     specsLabel: 'Leer los specs',
     specsHref: 'https://github.com/afjaramillo97/sobreplano/tree/main/specs',
-    demoSoon: 'Demo · próximamente',
   },
   value: {
     kicker: 'Qué aporto',
@@ -90,7 +111,10 @@ const es: Content = {
       {
         title: 'Agentes LLM con evaluación',
         text: 'Agentes con tools, contexto y RAG, medidos con evaluaciones automáticas y con el costo por request bajo control.',
-        proof: ['Pasantía en MB Technology: suites tipo DeepEval, datasets de regresión, LLM-as-judge y prompt caching.'],
+        proof: [
+          'Pasantía en MB Technology: suites tipo DeepEval, datasets de regresión, LLM-as-judge y prompt caching.',
+          'Sobreplano: asesor con LangGraph y 7 tools, 38 casos de evaluación (10 adversarios) y un juez LLM calibrado en CI, en producción.',
+        ],
         chips: ['Strands Agents', 'Bedrock AgentCore', 'Claude', 'RAG', 'DeepEval'],
       },
       {
@@ -124,7 +148,7 @@ const es: Content = {
       {
         role: 'Pasantía · AI Engineer',
         company: 'MB Technology Solution LLC',
-        dates: 'Ene. 2026 – actual',
+        dates: 'Ene. – nov. 2026',
         summary: 'Agentes LLM en producción para una aplicación del sector salud, sobre un backend NestJS multi-tenant.',
         bullets: [
           'Diseño de tools, gestión de contexto y control de alucinaciones con Strands Agents SDK sobre AWS Bedrock AgentCore.',
@@ -158,14 +182,6 @@ const es: Content = {
         company: 'IT Security Services',
         dates: 'Feb. – jul. 2021',
         summary: 'Alertas de vulnerabilidades con Python y machine learning; dashboards con indicadores PCI-DSS.',
-        bullets: [],
-        older: true,
-      },
-      {
-        role: 'Metrólogo en formación',
-        company: 'Solumed Ingeniería',
-        dates: 'Feb. – dic. 2020',
-        summary: 'Calibración y aseguramiento metrológico; apoyo a la ampliación del alcance del laboratorio, aprobada por MinCiencias y el INM.',
         bullets: [],
         older: true,
       },
@@ -210,6 +226,7 @@ const es: Content = {
           { label: 'AWS · S3 · IAM · SSO', icon: 'cloud' },
           { label: 'Docker', icon: 'docker' },
           { label: 'Terraform', icon: 'terraform' },
+          { label: 'Cloudflare Workers · Turnstile', icon: 'cloudflare' },
         ],
       },
       {
@@ -258,7 +275,7 @@ const es: Content = {
   contact: {
     kicker: 'Contacto',
     title: 'Hablemos',
-    text: 'Busco un rol como AI Engineer o Backend Engineer. Escríbeme.',
+    text: 'Escríbeme para hablar de agentes LLM, evals o Sobreplano.',
     email: 'af_jaramillo@outlook.com',
     copy: 'Copiar correo',
     copied: 'Correo copiado',
@@ -271,7 +288,7 @@ const es: Content = {
   langHint: { lang: 'en', text: 'This site is also available in English.', cta: 'View in English', close: 'Dismiss' },
   footer: {
     built: 'Hecho con Astro · Publicado en Vercel',
-    updated: 'Actualizado en noviembre de 2026',
+    updated: 'Actualizado en diciembre de 2026',
   },
 };
 

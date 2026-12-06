@@ -33,26 +33,26 @@ export interface Content {
     kicker: string;
     title: string;
     subtitle: string;
-    /** Derived from src/i18n/sobreplano.ts (specs done of total). */
     status: string;
     text: string;
     facts: { value: string; label: string }[];
     archTitle: string;
-    /** `live` = running in production; otherwise it is the next step. */
-    arch: { name: string; detail: string; live: boolean }[];
-    archLegend: { live: string; next: string };
+    /** Rows of the architecture, each with a title. `live` = running in production. */
+    arch: { title: string; steps: { name: string; detail: string; live: boolean }[] }[];
+    /** The specs up to the demo, from src/i18n/sobreplano.ts. */
     roadmapTitle: string;
     specStatus: { done: string; next: string; planned: string };
     specs: { n: string; status: 'done' | 'next' | 'planned'; title: string }[];
-    roadmapNote: string;
+    /** What comes after the demo, from src/i18n/sobreplano.ts. */
+    nextTitle: string;
+    nextUp: { n: string | null; status: 'next' | 'planned'; title: string }[];
     chips: string[];
+    demoLabel: string;
+    demoHref: string;
     repoLabel: string;
-    /** null = the repository is not public yet. */
-    repoHref: string | null;
-    repoSoon: string;
+    repoHref: string;
     specsLabel: string;
     specsHref: string;
-    demoSoon: string;
   };
   value: {
     kicker: string;

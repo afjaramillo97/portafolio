@@ -8,6 +8,8 @@ const { c } = Astro.props;
 const e = c.experience;
 const main = e.jobs.filter((j) => !j.older);
 const older = e.jobs.filter((j) => j.older);
+/** Only a current job (dates end in "actual" / "Present") gets the highlighted dot. */
+const isCurrent = (dates: string) => /\b(actual|present)\b/i.test(dates);
 ---
 
 <section id={c.ids.experience} class="section" aria-labelledby={`${c.ids.experience}-title`}>
@@ -16,9 +18,9 @@ const older = e.jobs.filter((j) => j.older);
 
     <ol class="timeline">
       {
-        main.map((job, i) => (
+        main.map((job) => (
           <li class="job" data-reveal>
-            <span class:list={['job-dot', { 'is-now': i === 0 }]} aria-hidden="true" />
+            <span class:list={['job-dot', { 'is-now': isCurrent(job.dates) }]} aria-hidden="true" />
             <div class="grid gap-1 md:grid-cols-[1fr_auto] md:gap-6">
               <h3 class="text-[20px] font-semibold leading-snug">
                 {job.role} <span class="font-normal text-muted">· {job.company}</span>

@@ -1,5 +1,5 @@
 import type { Content } from './types';
-import { specs, specsDone, specsTotal } from './sobreplano';
+import { nextUp, specs } from './sobreplano';
 
 const en: Content = {
   locale: 'en',
@@ -9,7 +9,7 @@ const en: Content = {
   meta: {
     title: 'Andrés Jaramillo · AI Engineer',
     description:
-      'AI Engineer and Backend Engineer based in Medellín. I build LLM agents with tools, RAG and automated evals on multi-tenant backends on AWS.',
+      'AI Engineer and Backend Engineer based in Medellín. I build LLM agents with tools, RAG and automated evals on multi-tenant backends on AWS. Creator of Sobreplano.',
     ogImage: '/og-en.png',
     ogAlt: 'Andrés Jaramillo, AI Engineer · Backend with Node.js and Python',
   },
@@ -32,7 +32,7 @@ const en: Content = {
     name: 'Andrés Jaramillo',
     role: 'AI Engineer · Backend with Node.js and Python',
     lead: 'I build LLM agents you can measure: with tools, RAG and automated evals, on multi-tenant backends on AWS.',
-    location: 'Medellín, Colombia · Open to remote',
+    location: 'Medellín, Colombia',
     ctaProject: 'See the project',
     ctaCv: 'Download CV',
     cvHref: '/cv/CV_Andres_Jaramillo_EN.pdf',
@@ -48,38 +48,59 @@ const en: Content = {
     kicker: 'Featured project',
     title: 'Sobreplano',
     subtitle: 'Off-plan new-home search for the Medellín metro area, with a daily price history and an AI advisor.',
-    status: `In production · ${specsDone} of ${specsTotal} specs to demo`,
-    text: 'Running in production today: every morning a scraper on AWS visits the Londoño Gómez and Constructora Capital websites, an LLM extracts unit types and prices into validated models, and every price lands in an append-only history in Supabase. The read API, the LangGraph advisor, its evals and the guardrails are already implemented; next up are the frontend and the demo deployment.',
+    status: 'Live · public demo',
+    text: 'Sobreplano is live at viviendasobreplano.com. Every morning two scrapers on AWS read the Londoño Gómez and Constructora Capital websites, an LLM extracts unit types and prices into validated models, and every price lands in an append-only history. The site shows how much each project has risen, compares options, simulates the mortgage and has a LangGraph advisor that answers from the site’s data, with figures checked by guardrails.',
     facts: [
-      { value: '2 developers', label: 'in production' },
-      { value: '6:00 a.m.', label: 'one run a day' },
-      { value: '< 1 USD/month', label: 'AWS cost' },
-      { value: '190+', label: 'unit tests in CI' },
+      { value: '54 projects', label: 'from 2 developers' },
+      { value: 'Daily', label: 'scraping and prices' },
+      { value: '1,350+', label: 'tests in CI' },
+      { value: '~0.0006 USD', label: 'per advisor reply' },
     ],
     archTitle: 'Architecture',
     arch: [
-      { name: 'EventBridge Scheduler', detail: '6:00 a.m. Bogotá', live: true },
-      { name: 'Lambda arm64', detail: 'httpx · robots.txt', live: true },
-      { name: 'S3', detail: 'raw HTML', live: true },
-      { name: 'LLM extraction', detail: 'GPT-6 Luna → Pydantic', live: true },
-      { name: 'Supabase', detail: 'Postgres · append-only history', live: true },
-      { name: 'API', detail: 'FastAPI', live: false },
-      { name: 'Advisor', detail: 'LangGraph + tools', live: false },
-      { name: 'Frontend', detail: 'React', live: false },
+      {
+        title: 'Data · every morning',
+        steps: [
+          { name: 'EventBridge Scheduler', detail: '6:00 and 6:15 a.m. Bogotá', live: true },
+          { name: 'Lambda scraper', detail: 'httpx · robots.txt', live: true },
+          { name: 'S3', detail: 'raw HTML', live: true },
+          { name: 'LLM extraction', detail: 'GPT-6 Luna → Pydantic', live: true },
+          { name: 'Supabase', detail: 'Postgres · append-only history', live: true },
+        ],
+      },
+      {
+        title: 'Product · every visit',
+        steps: [
+          { name: 'Web', detail: 'Astro 7 + React islands', live: true },
+          { name: 'Cloudflare Worker', detail: 'Turnstile · per-IP rate limit', live: true },
+          { name: 'API', detail: 'FastAPI on Lambda · streaming', live: true },
+          { name: 'Advisor', detail: 'LangGraph · 7 tools · guardrails', live: true },
+        ],
+      },
     ],
-    archLegend: { live: 'In production', next: 'Next' },
-    roadmapTitle: 'Roadmap · 12 specs to demo',
+    roadmapTitle: '12 specs · demo shipped in about 6 weeks',
     specStatus: { done: 'done', next: 'next', planned: 'planned' },
     specs: specs.map((s) => ({ n: s.n, status: s.status, title: s.title.en })),
-    roadmapNote:
-      'Target: demo by mid-November and the full project by late November 2026. Then: more developers, hybrid search with RAG and an MCP server.',
-    chips: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'Supabase', 'AWS Lambda', 'Terraform', 'GitHub Actions', 'LangGraph'],
+    nextTitle: 'What’s next',
+    nextUp: nextUp.map((s) => ({ n: s.n, status: s.status, title: s.title.en })),
+    chips: [
+      'Python',
+      'FastAPI',
+      'LangGraph',
+      'Supabase',
+      'AWS Lambda',
+      'Terraform',
+      'Cloudflare Workers',
+      'Astro',
+      'React',
+      'GitHub Actions',
+    ],
+    demoLabel: 'See the demo',
+    demoHref: 'https://viviendasobreplano.com',
     repoLabel: 'View repository',
     repoHref: 'https://github.com/afjaramillo97/sobreplano',
-    repoSoon: 'Repository · coming soon',
     specsLabel: 'Read the specs',
     specsHref: 'https://github.com/afjaramillo97/sobreplano/tree/main/specs',
-    demoSoon: 'Demo · coming soon',
   },
   value: {
     kicker: 'What I bring',
@@ -90,7 +111,10 @@ const en: Content = {
       {
         title: 'LLM agents with evals',
         text: 'Agents with tools, context and RAG, measured with automated evals and with cost per request under control.',
-        proof: ['Internship at MB Technology: DeepEval-style suites, regression datasets, LLM-as-judge and prompt caching.'],
+        proof: [
+          'Internship at MB Technology: DeepEval-style suites, regression datasets, LLM-as-judge and prompt caching.',
+          'Sobreplano: LangGraph advisor with 7 tools, 38 eval cases (10 adversarial) and a calibrated LLM judge in CI, in production.',
+        ],
         chips: ['Strands Agents', 'Bedrock AgentCore', 'Claude', 'RAG', 'DeepEval'],
       },
       {
@@ -124,7 +148,7 @@ const en: Content = {
       {
         role: 'AI Engineer Intern',
         company: 'MB Technology Solution LLC',
-        dates: 'Jan 2026 – Present',
+        dates: 'Jan – Nov 2026',
         summary: 'Production LLM agents for a healthcare application, on a multi-tenant NestJS backend.',
         bullets: [
           'Designed tools, context management and hallucination control with the Strands Agents SDK on AWS Bedrock AgentCore.',
@@ -158,14 +182,6 @@ const en: Content = {
         company: 'IT Security Services',
         dates: 'Feb – Jul 2021',
         summary: 'Vulnerability alerts with Python and machine learning; dashboards with PCI-DSS indicators.',
-        bullets: [],
-        older: true,
-      },
-      {
-        role: 'Metrologist in Training',
-        company: 'Solumed Ingeniería',
-        dates: 'Feb – Dec 2020',
-        summary: 'Calibration and measurement assurance; supported the lab’s scope expansion, approved by MinCiencias and Colombia’s national metrology institute.',
         bullets: [],
         older: true,
       },
@@ -210,6 +226,7 @@ const en: Content = {
           { label: 'AWS · S3 · IAM · SSO', icon: 'cloud' },
           { label: 'Docker', icon: 'docker' },
           { label: 'Terraform', icon: 'terraform' },
+          { label: 'Cloudflare Workers · Turnstile', icon: 'cloudflare' },
         ],
       },
       {
@@ -258,7 +275,7 @@ const en: Content = {
   contact: {
     kicker: 'Contact',
     title: 'Let’s talk',
-    text: 'I’m looking for an AI Engineer or Backend Engineer role. Drop me a line.',
+    text: 'Get in touch to talk about LLM agents, evals or Sobreplano.',
     email: 'af_jaramillo@outlook.com',
     copy: 'Copy email',
     copied: 'Email copied',
@@ -271,7 +288,7 @@ const en: Content = {
   langHint: { lang: 'es', text: 'Este sitio también está en español.', cta: 'Ver en español', close: 'Cerrar' },
   footer: {
     built: 'Built with Astro · Hosted on Vercel',
-    updated: 'Updated November 2026',
+    updated: 'Updated December 2026',
   },
 };
 
